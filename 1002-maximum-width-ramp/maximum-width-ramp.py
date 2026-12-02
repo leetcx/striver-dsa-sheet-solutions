@@ -1,17 +1,26 @@
 class Solution:
     def maxWidthRamp(self, nums: list[int]) -> int:
-        p = []
+        n = len(nums)
+        maxtoright = [-1] * n
+        maxtoright[-1] = nums[-1]
 
-        for i in range(len(nums)):
-            p.append([nums[i], i])
+        for i in range(n-2, -1, -1):
+            maxtoright[i] = max(maxtoright[i+1], nums[i])
 
-        p.sort()
-
+        i = 0
+        j = 0
         ans = 0
-        mini = float('inf')
 
-        for val, idx in p:
-            ans = max(ans, idx - mini)
-            mini = min(mini, idx)
+        while j < n:
+            if nums[i] <= maxtoright[j]:
+                ans = max(ans, j-i)
+                j += 1
+            else:
+                i += 1
+                if i > j:
+                    j = i
 
         return ans
+            
+
+        
