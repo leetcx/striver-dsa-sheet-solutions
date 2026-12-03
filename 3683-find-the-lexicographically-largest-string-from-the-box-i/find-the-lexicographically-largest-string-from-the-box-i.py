@@ -11,7 +11,7 @@ class Solution:
                 maxi=max(maxi,word[i])
 
         i=start
-        j=start+1
+        j=0
         while j<len(word):
             if word[j]==maxi:
                 k=1   
