@@ -1,28 +1,52 @@
 class Solution:
     def minWindow(self, s: str, t: str) -> str:
-        if len(t) > len(s):
+        if not t or len(s)<len(t):
             return ""
+
         set1={}
-        g=""
         for i in t:
             if i in set1:
                 set1[i]+=1
             else:
                 set1[i]=1
-        low=0
-        res=float('inf')
-        set2={}
-        for high in range(len(s)):
-            if s[high] in set2:
-                set2[s[high]]+=1
+        ans={}
+        for i in range(len(t)):
+            if s[i] not in ans:
+                ans[s[i]]=1
             else:
-                set2[s[high]]=1
-            while all(set2.get(k, 0) >= v for k, v in set1.items()) and low<=high:
-                if res>high-low+1:
-                    res=high-low+1
-                    g=s[low:high+1]
-                set2[s[low]]=set2.get(s[low],0)-1
-                if set2[s[low]]==0:
-                    del set2[s[low]]
+                ans[s[i]]+=1
+        low=0
+        high=len(t)-1
+        mainans=""
+        minlen=float('inf')
+        def check(ans,set1):
+            count=0
+            for p in ans:
+                if p in set1 and ans[p]>=set1[p]:
+                    count+=1
+            if count>=len(set1):
+                return True
+            return False
+            
+        while high<len(s):
+            if check(ans,set1):
+                if minlen>high-low+1:
+                    mainans=s[low:high+1]
+                    minlen=high-low+1
+                ans[s[low]]-=1
+                if ans[s[low]]==0:
+                    del ans[s[low]]
                 low+=1
-        return g
+            else:
+                high+=1
+                if high<len(s):
+                    if s[high] in ans:
+                        ans[s[high]]+=1
+                    else:
+                        ans[s[high]]=1
+        return mainans
+                
+                
+            
+                
+        
