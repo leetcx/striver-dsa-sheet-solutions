@@ -1,31 +1,36 @@
 class Solution:
     def maxVowels(self, s: str, k: int) -> int:
-        low=0
-        set2={}
-        high=k-1
-        res=float('-inf')
-        p=0
-        for i in range(low,high+1):
-            if s[i] in set2:
-                set2[s[i]]+=1
+        set1={}
+        
+        count=0
+        for i in range(k):
+            if s[i] in set1:
+                set1[s[i]]+=1
             else:
-                set2[s[i]]=1
-        while high< len(s):
-            p = sum(set2.get(x, 0) for x in "aeiou")
-            
-            res=max(res,p)
-            set2[s[low]]=set2.get(s[low],0)-1
-            if set2[s[low]]==0:
-                del set2[s[low]]
+                set1[s[i]]=1
+            if s[i] in 'aeiou':
+                count+=1
+        ans=float('-inf')
+        low=0
+        high=k-1
+        while high<len(s):
+            ans=max(ans,count)
+            if s[low] in 'aeiou':
+                count-=1
+            set1[s[low]]-=1
+            if set1[s[low]]==0:
+                del set1[s[low]]
             low+=1
             high+=1
-            if high>=len(s):
-                break
-            set2[s[high]]=set2.get(s[high],0)+1
-        return res
+            if high<len(s):
+                if s[high] in 'aeiou':
+                    count+=1
+                if s[high] in set1:
+                    set1[s[high]]+=1
+                else:
+                    set1[s[high]]=1
+        return ans
 
 
-
-                       
-                        
-                        
+        
+                
