@@ -6,13 +6,15 @@ class Solution:
         ans = 0
 
         while high < len(nums):
-            if nums[high] == 0 and limitof1 > 0:
+            if nums[high] == 0:
                 limitof1 -= 1
 
-            elif nums[high] == 0 and limitof1 == 0:
-                while nums[low] != 0:
-                    low += 1
-                low += 1
+            while limitof1<0:
+                if nums[low] == 0:
+                    
+                    limitof1+=1
+                low+=1
+
                 
 
             ans = max(ans, high - low)
