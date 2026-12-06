@@ -1,19 +1,26 @@
 class Solution:
-    def maxFrequency(self, nums: List[int], k: int) -> int:
+    def maxFrequency(self, nums: list[int], k: int) -> int:
         nums.sort()
-        low=0
-        high=0
-        cost=0
-        res=float('-inf')
-        sum1=0
-        for high in range(len(nums)):
-            sum1+=nums[high]
-            cost=nums[high] *(high-low+1) -sum1
-            while cost>k and low<high:
-                sum1-=nums[low]
-                
-                low+=1
-                cost=nums[high] *(high-low+1) - sum1
-                
-            res=max(res,high-low+1)
-        return res
+        prefix=[0] * len(nums)
+        prefix[0]=nums[0]
+        for i in range(1,len(nums)):
+            prefix[i]=prefix[i-1]+nums[i]
+        def binary(target,prefix):
+            l=0
+            r=target
+            while l<=r:
+                mid=(l+r)//2
+                count=target-mid+1
+                windowsum=nums[target]*count
+                originalsum=prefix[target]-prefix[mid]+nums[mid]
+                if windowsum-originalsum>k:
+                    l=mid+1
+                else:
+                    result=mid
+                    r=mid-1
+            return target-result+1
+        ans=1    
+        for i in range(len(nums)):
+            z=binary(i,prefix)
+            ans=max(ans,z)
+        return ans
