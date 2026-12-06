@@ -5,22 +5,25 @@ class Solution:
         prefix[0]=nums[0]
         for i in range(1,len(nums)):
             prefix[i]=prefix[i-1]+nums[i]
-        def binary(target,prefix):
-            l=0
-            r=target
-            while l<=r:
-                mid=(l+r)//2
-                count=target-mid+1
-                windowsum=nums[target]*count
-                originalsum=prefix[target]-prefix[mid]+nums[mid]
-                if windowsum-originalsum>k:
-                    l=mid+1
-                else:
-                    result=mid
-                    r=mid-1
-            return target-result+1
-        ans=1    
-        for i in range(len(nums)):
-            z=binary(i,prefix)
-            ans=max(ans,z)
+        low=0
+        high=0
+        ans=1
+        while high<len(nums):
+            windowsize=high-low+1
+            windowsum=windowsize*nums[high]
+            originalsum=prefix[high]-prefix[low]+nums[low]
+            operations=windowsum-originalsum
+            while operations>k:
+                low+=1
+                windowsize=high-low+1
+                windowsum=windowsize*nums[high]
+                originalsum=prefix[high]-prefix[low]+nums[low]
+                operations=windowsum-originalsum
+            ans=max(ans,high-low+1)
+            high+=1
         return ans
+
+                
+
+
+                
