@@ -1,19 +1,25 @@
 class Solution:
     def numSubarraysWithSum(self, nums: list[int], goal: int) -> int:
-        pref={0:1}
-        cumsum=0
-        ans=0
-        for i in range(len(nums)):
-            cumsum+=nums[i]
-            target=cumsum-goal
-            if target in pref:
-                ans+=pref[target]
-            if cumsum in pref:
-                pref[cumsum]+=1
-            
-            else:
-                pref[cumsum]=1
+        low = 0
+        high = 0
+        cumsum = 0
+        ans = 0
+        count = 0
+
+        while high < len(nums):
+            cumsum += nums[high]
+
+            while low<high and (nums[low]==0 or cumsum > goal):
+                if nums[low]==0:
+                    count+=1
+                else:
+                    count=0
+                cumsum -= nums[low]
+                low += 1
                 
+            if cumsum == goal:
+                ans+=count+1
+
+            high += 1
+
         return ans
-        
-        
