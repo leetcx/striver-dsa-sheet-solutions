@@ -16,7 +16,7 @@ class Solution:
                     del set1[nums[low]]
                 low+=1
                 ibara=low
-            while len(set1) == k and set1[nums[low]] > 1:
+            while set1[nums[low]] > 1:
                 set1[nums[low]]-=1
                 if set1[nums[low]]==0:
                     del set1[nums[low]]
