@@ -23,8 +23,11 @@ class Solution:
 
             winsize=high-low+1
 
-            if winsize>=k:
+            if winsize==k:
                 ans[high-k+1]=nums[high]
+                if consecutive[high]==False:
+                    low=high
+                low+=1
 
             high+=1
 
