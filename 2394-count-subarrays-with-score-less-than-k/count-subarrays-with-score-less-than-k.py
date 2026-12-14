@@ -1,17 +1,25 @@
 class Solution:
-    def countSubarrays(self, nums: List[int], k: int) -> int:
+    def countSubarrays(self, nums: list[int], k: int) -> int:
+        set1={}
         low=0
         high=0
-        sum1=0
-        count=0
-        for high in range(len(nums)):
-            sum1+=nums[high]
-            score=sum1 *(high-low+1)
-            while score>=k:
-                sum1-=nums[low]
-                
+        cumsum=0
+        ans=0
+        c=0
+        while high<len(nums):
+            cumsum+=nums[high]
+            if nums[high] in set1:
+                set1[nums[high]]+=1
+            else:
+                set1[nums[high]]=1
+            c+=1
+            while cumsum*c>=k:
+                cumsum-=nums[low]
+                set1[nums[low]]-=1
+                if set1[nums[low]]==0:
+                    del set1[nums[low]]
+                c-=1
                 low+=1
-                score=sum1*(high-low+1)
-            count+=high-low+1
-        return count
-        
+            ans+=high-low+1
+            high+=1
+        return ans
