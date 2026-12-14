@@ -1,27 +1,28 @@
 class Solution:
-    def countCompleteSubarrays(self, s: List[int]) -> int:
-        set2={}
+    def countCompleteSubarrays(self, nums: List[int]) -> int:
         k=0
         set1={}
-        count=0
-        low=0
-        for i in range(len(s)):
-            if s[i] not in set2:
+        for i in range(len(nums)):
+            if nums[i] not in set1:
                 k+=1
-
+                set1[nums[i]]=1
+        def atmost(k):
+            low=0
+            high=0
+            main={}
+            ans=0
+            while high<len(nums):
+                if nums[high] in main:
+                    main[nums[high]]+=1
+                else:
+                    main[nums[high]]=1
+                while len(main)>k:
+                    main[nums[low]]-=1
+                    if main[nums[low]]==0:
+                        del main[nums[low]]
+                    low+=1
+                ans+=high-low+1
+                high+=1
+            return ans
+        return atmost(k)-atmost(k-1)
             
-                set2[s[i]]=1
-        
-        for high in range(len(s)):
-            if s[high] in set1:
-                set1[s[high]]+=1
-            else:
-                set1[s[high]]=1
-            while len(set1)==k:
-                count+=len(s)-high
-                set1[s[low]]=set1.get(s[low],0)-1
-                if set1[s[low]]==0:
-                    del set1[s[low]]
-                low+=1
-        return count
-                   
