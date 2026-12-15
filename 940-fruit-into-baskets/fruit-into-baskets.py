@@ -1,17 +1,23 @@
 class Solution:
-    def totalFruit(self, fruits: list[int]) -> int:
+    def totalFruit(self, nums: list[int]) -> int:
         set1={}
         low=0
-        max1=float('-inf')
-        for high in range(len(fruits)):
-            if fruits[high] in set1:
-                set1[fruits[high]]+=1
+        high=0
+        cumsum=0
+        ans=0
+        while high<len(nums):
+            
+            if nums[high] in set1:
+                set1[nums[high]]+=1
             else:
-                set1[fruits[high]]=1
+                set1[nums[high]]=1
             while len(set1)>2:
-                set1[fruits[low]]=set1.get(fruits[low],0)-1
-                if set1[fruits[low]]==0:
-                    del set1[fruits[low]]
+                cumsum-=nums[low]
+                set1[nums[low]]-=1
+                if set1[nums[low]]==0:
+                    del set1[nums[low]]
                 low+=1
-            max1=max(max1,high-low+1)
-        return max1
+            ans=max(ans,high-low+1)
+            high+=1
+        return ans
+
