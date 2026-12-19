@@ -13,13 +13,16 @@ class Solution:
             while minq and nums[minq[-1]]>nums[high]:
                 minq.pop()
             minq.append(high)
-           
-            while nums[maxq[0]]-nums[minq[0]]>limit:
+            p=minq[0]
+            z=maxq[0]
+            while abs(nums[z]-nums[p])>limit:
                 if minq and minq[0] == low:
                     minq.popleft()
                 if maxq and maxq[0]==low:
                     maxq.popleft()
                 low+=1
+                p=minq[0]
+                z=maxq[0]
             count=max(count,high-low+1)
             high+=1
         return count
