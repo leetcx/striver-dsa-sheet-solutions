@@ -1,39 +1,29 @@
 import heapq
+
 class MedianFinder:
 
     def __init__(self):
-        self.leftheap=[]
-        self.rightheap=[]
+        self.leftmax = []
+        self.rightmin = []
 
     def addNum(self, num: int) -> None:
-        if not self.leftheap:
-            heapq.heappush(self.leftheap,-num)
-        elif num>-self.leftheap[0]:
-            heapq.heappush(self.rightheap,num)
+
+        if not self.leftmax or num < -self.leftmax[0]:
+            heapq.heappush(self.leftmax, -num)
         else:
-            heapq.heappush(self.leftheap,-num)
-        diff=abs(len(self.leftheap)-len(self.rightheap))
-        if diff>1:
-            if len(self.leftheap) > len(self.rightheap):
-                d=-heapq.heappop(self.leftheap)
-                heapq.heappush(self.rightheap,d)
-            else:
-                p=heapq.heappop(self.rightheap)
-                heapq.heappush(self.leftheap,-p)
+            heapq.heappush(self.rightmin, num)
 
+        if len(self.leftmax) > len(self.rightmin) + 1:
+            heapq.heappush(self.rightmin, -heapq.heappop(self.leftmax))
 
+        elif len(self.leftmax) < len(self.rightmin):
+            heapq.heappush(self.leftmax, -heapq.heappop(self.rightmin))
 
     def findMedian(self) -> float:
-        if len(self.leftheap)==len(self.rightheap):
-            t=-self.leftheap[0]
-            z=self.rightheap[0]
-            self.d=(t+z)/2
-        elif len(self.leftheap) > len(self.rightheap):
-            self.d=-self.leftheap[0]
+
+        if len(self.leftmax) == len(self.rightmin):
+            ans = (-self.leftmax[0] + self.rightmin[0]) / 2
+            return ans
+
         else:
-            self.d=self.rightheap[0]
-        return self.d
-# Your MedianFinder object will be instantiated and called as such:
-# obj = MedianFinder()
-# obj.addNum(num)
-# param_2 = obj.findMedian()
+            return -self.leftmax[0]
